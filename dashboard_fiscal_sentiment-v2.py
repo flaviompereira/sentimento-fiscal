@@ -743,7 +743,7 @@ def estimar_iv_gmm_corrigido(y, X_exog_df, X_endog_df, Z_excl_df, maxlags=4):
     p_vals = 2.0 * (1.0 - stats.t.cdf(np.abs(t_stats), df=max(n - k, 1)))
 
     g_bar = (Z.T @ u2) / n
-    J_stat = float(n * (g_bar.T @ W2 @ g_bar))
+    J_stat = float(np.asarray(n*(g_bar.T@W2@ g_bar)).item())
     df_j = max(l_excl - k_endog, 1)
     prob_j = float(1.0 - stats.chi2.cdf(J_stat, df=df_j)) if l_excl > k_endog else np.nan
 
